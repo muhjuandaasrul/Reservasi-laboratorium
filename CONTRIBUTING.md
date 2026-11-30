@@ -1,22 +1,26 @@
-# Panduan Kontribusi TIM SIRELAB
+﻿# Panduan Kontribusi TIM SIRELAB
 
-## Pembagian Tugas & Branch
+> **Tonggak UTS = Back-end selesai tuntas.**
+> Semua API endpoint, database, keamanan, dan pengujian harus complete di tahap UTS.
+> UAS nanti melanjutkan (front-end, integrasi, deploy, dll).
 
-Setiap anggota bekerja di branch masing-masing, lalu merge ke `develop` via Pull Request.
+---
 
-| Anggota | Branch | Tanggung Jawab | File/Folder yang Dikerjakan |
+## Pembagian Tugas & Branch (UTS)
+
+| Anggota | Branch | Tanggung Jawab UTS | File Utama |
 |---|---|---|---|
-| **Muh. Juanda Asrul** | `feature/database` | Database: ERD, migration, seeder, relasi model | `database/migrations/*`, `database/seeders/*`, `database/factories/*`, `app/Models/*`, `docs/ERD.md` |
-| **Saskiyah** | `feature/master-data` | Back-end master data | `app/Http/Controllers/Api/LaboratoryController.php`, `app/Http/Controllers/Api/ScheduleController.php`, `app/Http/Controllers/Api/EquipmentController.php`, `app/Http/Requests/LaboratoryRequest.php`, `app/Http/Requests/ScheduleRequest.php` |
-| **Zalzabila** | `feature/proses-bisnis` | Back-end proses bisnis | `app/Http/Controllers/Api/ReservationController.php`, `app/Http/Controllers/Api/UsageLogController.php`, `app/Http/Requests/ReservationRequest.php` |
-| **Rijal** | `feature/keamanan` | Keamanan dan validasi | `app/Http/Controllers/Auth/AuthController.php`, `app/Http/Middleware/*`, `app/Http/Requests/LoginRequest.php`, `app/Http/Requests/RegisterRequest.php`, `config/auth.php`, `bootstrap/app.php` |
-| **Nuril Aqila Aswan** | `feature/api-testing` | API, pengujian, dokumentasi | `routes/web.php`, `postman/*`, `tests/*`, `docs/*`, `README.md` |
+| **Muh. Juanda Asrul** | `feature/database` | ERD, migration, seeder, model & relasi | `database/*`, `app/Models/*`, `docs/ERD.md` |
+| **Saskiyah** | `feature/master-data` | CRUD master data (lab, jadwal, equipment) | `Controllers/Api/Laboratory,Schedule,EquipmentController` |
+| **Zalzabila** | `feature/proses-bisnis` | Proses bisnis (reservasi, usage log, aturan bisnis) | `Controllers/Api/Reservation,UsageLogController` |
+| **Rijal** | `feature/keamanan` | Auth, RBAC middleware, validasi, CSRF, hashing | `Controllers/Auth/*`, `Middleware/*`, `Requests/Login,Register` |
+| **Nuril Aqila Aswan** | `feature/api-testing` | Route API, Postman 44 request, dokumentasi | `routes/*`, `postman/*`, `tests/*`, `docs/*`, `README` |
 
-## Alur Branch (Git Flow Sederhana)
+## Alur Branch
 
 ```
-main (produksi / rilis)
- └── develop (integrasi semua fitur)
+main ← rilis UTS (tag: uts-v1.0)
+ └── develop ← integrasi semua fitur
       ├── feature/database       ← Juanda
       ├── feature/master-data    ← Saskiyah
       ├── feature/proses-bisnis  ← Zalzabila
@@ -24,9 +28,9 @@ main (produksi / rilis)
       └── feature/api-testing    ← Nuril
 ```
 
-## Langkah Kerja Harian
+## Langkah Kerja
 
-### 1. Clone repository (pertama kali)
+### 1. Clone (pertama kali saja)
 ```bash
 git clone https://github.com/muhjuandaasrul/Reservasi-laboratorium.git sirelab
 cd sirelab
@@ -34,76 +38,62 @@ cd sirelab
 
 ### 2. Pindah ke branch masing-masing
 ```bash
-# Contoh untuk Saskiyah:
-git checkout feature/master-data
-
-# Contoh untuk Juanda:
-git checkout feature/database
+git checkout feature/database       # Juanda
+git checkout feature/master-data    # Saskiyah
+git checkout feature/proses-bisnis  # Zalzabila
+git checkout feature/keamanan       # Rijal
+git checkout feature/api-testing    # Nuril
 ```
 
-### 3. Kerjakan tugas, lalu commit
+### 3. Kerjakan, commit, push
 ```bash
 git add .
-git commit -m "[master-data] Tambah CRUD Schedule Controller"
-# Atau: "[database] Buat migration tabel schedules"
-# Atau: "[keamanan] Tambah middleware role admin"
-# Atau: "[api-testing] Update Postman collection"
-# Atau: "[proses-bisnis] Tambah logic approve reservasi"
+git commit -m "[area] Deskripsi singkat"
+git push origin feature/nama-branch
 ```
 
-### 4. Push ke GitHub
-```bash
-git push origin feature/master-data
-```
+### 4. Buat Pull Request di GitHub
+- Dari `feature/xxx` → ke `develop`
+- Minta minimal 1 anggota review
+- Setelah approved, merge ke develop
 
-### 5. Buat Pull Request di GitHub
-- Dari branch `feature/xxx` → ke branch `develop`
-- Minta minimal 1 review dari anggota lain
-- Setelah di-approve, merge ke `develop`
-
-### 6. Sinkronkan perubahan teman
+### 5. Ambil update teman
 ```bash
-# Ambil perubahan terbaru dari develop
-git checkout feature/master-data
 git pull origin develop
-# Selesaikan konflik (jika ada), lalu lanjut kerja
 ```
 
-## Aturan Commit Message
+## Format Commit Message
 
-Format: `[area] Deskripsi singkat`
+| Prefix | Pemilik | Contoh |
+|---|---|---|
+| `[database]` | Juanda | `[database] Buat migration tabel schedules` |
+| `[master-data]` | Saskiyah | `[master-data] CRUD LaboratoryController` |
+| `[proses-bisnis]` | Zalzabila | `[proses-bisnis] Logic approve reservasi` |
+| `[keamanan]` | Rijal | `[keamanan] Tambah middleware EnsureRole` |
+| `[api-testing]` | Nuril | `[api-testing] Update Postman collection` |
+| `[fix]` | Siapa saja | `[fix] Perbaiki typo di migration` |
 
-| Prefix | Pemilik |
-|---|---|
-| `[database]` | Juanda |
-| `[master-data]` | Saskiyah |
-| `[proses-bisnis]` | Zalzabila |
-| `[keamanan]` | Rijal |
-| `[api-testing]` | Nuril |
-| `[docs]` | Siapa saja (dokumentasi umum) |
-| `[fix]` | Siapa saja (perbaikan bug) |
+## Urutan Kerja (ada dependensi)
 
-## Urutan Kerja yang Disarankan
+1. **Juanda** duluan → migration + model + seeder (fondasi)
+2. **Rijal** → auth + middleware (proteksi endpoint)
+3. **Saskiyah** → controller master data
+4. **Zalzabila** → controller proses bisnis
+5. **Nuril** → route, Postman, dokumentasi (pengujian akhir)
 
-Karena ada dependensi antar tugas, ikuti urutan ini:
+> Karena kode UTS sudah ada di `main`, semua bisa kerja **paralel** — cukup review dan perbaiki bagian masing-masing, lalu commit dari branch sendiri.
 
-1. **Juanda** → Selesaikan migration, model, seeder, relasi terlebih dahulu
-2. **Rijal** → Setup auth, middleware, request validation
-3. **Saskiyah** → Buat controller master data (laboratories, schedules, equipment)
-4. **Zalzabila** → Buat controller proses bisnis (reservations, usage_logs)
-5. **Nuril** → Definisikan route API, buat Postman collection, tulis dokumentasi & pengujian
+## Rilis UTS
 
-> ⚠️ **Catatan**: Karena kode UTS sudah ada, untuk UAS masing-masing anggota bisa **mengembangkan/memperbaiki** bagian mereka secara paralel.
-
-## Mengatasi Konflik
-
-Jika terjadi konflik saat merge:
-1. Komunikasikan dengan anggota yang file-nya berkonflik
-2. Selesaikan konflik bersama
-3. Pastikan aplikasi tetap berjalan setelah merge (`php artisan migrate:fresh --seed && php artisan serve`)
+Setelah semua PR di-merge ke `develop` dan dites:
+```bash
+git checkout main
+git merge develop
+git tag uts-v1.0
+git push origin main --tags
+```
 
 ## File yang TIDAK boleh di-commit
-- `.env` (berisi kredensial lokal)
-- `vendor/` (di-generate oleh Composer)
-- `node_modules/` (di-generate oleh npm)
-- `storage/logs/*`
+- `.env` (kredensial lokal)
+- `vendor/` (Composer generate)
+- `node_modules/` (npm generate)
