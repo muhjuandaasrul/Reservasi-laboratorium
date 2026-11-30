@@ -1,0 +1,31 @@
+﻿# CODEOWNERS - Auto-assign reviewers berdasarkan area file
+# Setiap perubahan pada file/folder tertentu akan meminta review dari pemiliknya
+
+# Database (Juanda)
+/database/                       @muhjuandaasrul
+/app/Models/                     @muhjuandaasrul
+
+# Master Data (Saskiyah)
+/app/Http/Controllers/Api/LaboratoryController.php   @saskiyah
+/app/Http/Controllers/Api/ScheduleController.php     @saskiyah
+/app/Http/Controllers/Api/EquipmentController.php    @saskiyah
+/app/Http/Requests/LaboratoryRequest.php             @saskiyah
+/app/Http/Requests/ScheduleRequest.php               @saskiyah
+
+# Proses Bisnis (Zalzabila)
+/app/Http/Controllers/Api/ReservationController.php  @zalzabila
+/app/Http/Controllers/Api/UsageLogController.php     @zalzabila
+/app/Http/Requests/ReservationRequest.php            @zalzabila
+
+# Keamanan (Rijal)
+/app/Http/Controllers/Auth/     @rijal
+/app/Http/Middleware/            @rijal
+/app/Http/Requests/LoginRequest.php                  @rijal
+/app/Http/Requests/RegisterRequest.php               @rijal
+
+# API & Testing (Nuril)
+/routes/                         @nurilaqilaaswan
+/postman/                        @nurilaqilaaswan
+/tests/                          @nurilaqilaaswan
+/docs/                           @nurilaqilaaswan
+README.md                        @nurilaqilaaswan
