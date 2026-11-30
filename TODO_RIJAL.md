@@ -1,11 +1,12 @@
-﻿# TUGAS: Rijal — Keamanan dan Validasi
+﻿# TUGAS UTS: Rijal — Keamanan dan Validasi
 ## Branch: feature/keamanan
+## Tonggak UTS: Back-end selesai tuntas
 
-### Tanggung Jawab
-- Autentikasi (login, register, logout)
-- RBAC (Role-Based Access Control) — middleware role
+### Tanggung Jawab (UTS)
+- Autentikasi lengkap (register, login, logout, me)
+- RBAC 2 role (admin & mahasiswa) via middleware
 - Form Request validation untuk auth
-- Keamanan: CSRF, hashing, throttle
+- Proteksi: CSRF form web, password hashing, throttle login
 
 ### File yang Dikerjakan
 - `app/Http/Controllers/Auth/AuthController.php`
@@ -13,23 +14,26 @@
 - `app/Http/Middleware/ForceJson.php`
 - `app/Http/Requests/LoginRequest.php`
 - `app/Http/Requests/RegisterRequest.php`
-- `config/auth.php`
 - `bootstrap/app.php` (registrasi middleware)
 
-### Checklist UAS
-- [ ] Implementasi Sanctum API Token untuk autentikasi API (gantikan session auth di API)
-- [ ] Review dan perbaiki middleware EnsureRole
-- [ ] Tambah rate limiting / throttle yang lebih ketat
-- [ ] Pastikan semua endpoint terproteksi dengan benar
-- [ ] Tambah fitur ganti password / profil jika diperlukan
-- [ ] Pastikan CSRF dan XSS protection berjalan
+### Checklist UTS
+- [ ] AuthController: register (role otomatis mahasiswa, password di-hash via cast)
+- [ ] AuthController: login (session auth, support JSON + web redirect)
+- [ ] AuthController: logout (invalidate session, regenerate token)
+- [ ] AuthController: me (return data user yang sedang login)
+- [ ] Middleware EnsureRole: cek role user, return 403 jika tidak sesuai
+- [ ] Middleware ForceJson: paksa Accept: application/json untuk /api/*
+- [ ] LoginRequest: validasi email (required, email) + password (required)
+- [ ] RegisterRequest: validasi name, email (unique), nim, password (min 8, confirmed)
+- [ ] Throttle login: maksimal 10 percobaan per menit
+- [ ] CSRF aktif untuk form web (login, register, logout)
+- [ ] Endpoint /api/* dikecualikan dari CSRF (untuk Postman)
+- [ ] Registrasi middleware di bootstrap/app.php (alias role + json)
 
-### Cara Kerja
+### Cara Commit
 ```bash
 git checkout feature/keamanan
-# Kerjakan perubahan...
 git add .
 git commit -m "[keamanan] Deskripsi perubahan"
 git push origin feature/keamanan
-# Buat Pull Request ke develop di GitHub
 ```
