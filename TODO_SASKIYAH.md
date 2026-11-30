@@ -1,7 +1,7 @@
-﻿# TUGAS: Saskiyah — Back-end Master Data
+﻿# TUGAS UTS: Saskiyah — Back-end Master Data
 ## Branch: feature/master-data
 
-### Tanggung Jawab
+### Tanggung Jawab (UTS)
 - Controller CRUD untuk data master (laboratories, schedules, equipment)
 - Form Request validation untuk master data
 
@@ -12,20 +12,23 @@
 - `app/Http/Requests/LaboratoryRequest.php`
 - `app/Http/Requests/ScheduleRequest.php`
 
-### Checklist UAS
-- [ ] Review dan perbaiki LaboratoryController (CRUD lengkap)
-- [ ] Review dan perbaiki ScheduleController (CRUD lengkap)
-- [ ] Review dan perbaiki EquipmentController (tambah CRUD lengkap jika belum)
-- [ ] Pastikan response format konsisten (JSON API)
-- [ ] Tambah fitur baru sesuai kebutuhan UAS (misal: pagination, filter, search)
-- [ ] Tambah EquipmentRequest jika belum ada
+### Checklist UTS
+- [ ] LaboratoryController: index (list semua lab)
+- [ ] LaboratoryController: store (tambah lab — admin only)
+- [ ] LaboratoryController: show (detail lab + equipment + schedules)
+- [ ] LaboratoryController: update (edit lab — admin only)
+- [ ] LaboratoryController: destroy (hapus lab — cek relasi jadwal, 409 jika masih ada)
+- [ ] LaboratoryRequest: validasi kode (unique, max 20), nama, lokasi, kapasitas, deskripsi
+- [ ] ScheduleController: index, show (semua user login)
+- [ ] ScheduleController: store, update, destroy (admin only)
+- [ ] ScheduleRequest: validasi laboratory_id, tanggal, jam_mulai, jam_selesai
+- [ ] EquipmentController: index (list equipment)
+- [ ] Response format JSON konsisten: `{ "data": ... }` atau `{ "message": ..., "data": ... }`
 
-### Cara Kerja
+### Cara Commit
 ```bash
 git checkout feature/master-data
-# Kerjakan perubahan...
 git add .
 git commit -m "[master-data] Deskripsi perubahan"
 git push origin feature/master-data
-# Buat Pull Request ke develop di GitHub
 ```
