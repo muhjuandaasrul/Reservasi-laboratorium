@@ -18,31 +18,31 @@
 
 ### Checklist UTS
 **Route (22 endpoint)**
-- [ ] POST /api/register, /api/login (publik)
-- [ ] POST /api/logout, GET /api/me (harus login)
-- [ ] GET /api/laboratories, GET /api/laboratories/{id} (harus login)
-- [ ] POST/PUT/DELETE /api/laboratories (admin only)
-- [ ] GET /api/schedules, GET /api/schedules/{id} (harus login)
-- [ ] POST/PUT/DELETE /api/schedules (admin only)
-- [ ] GET /api/equipment (harus login)
-- [ ] GET/POST /api/reservations (login, mahasiswa: milik sendiri)
-- [ ] GET/DELETE /api/reservations/{id} (pemilik / admin)
-- [ ] PATCH /api/reservations/{id}/approve, /reject (admin)
-- [ ] GET/POST /api/usage-logs (login)
-- [ ] PATCH /api/usage-logs/{id}/finish (pemilik / admin)
-- [ ] Web routes: /, /login, /register, /dashboard, /logout
+- [x] POST /api/register, /api/login (publik)
+- [x] POST /api/logout, GET /api/me (harus login)
+- [x] GET /api/laboratories, GET /api/laboratories/{id} (harus login)
+- [x] POST/PUT/DELETE /api/laboratories (admin only)
+- [x] GET /api/schedules, GET /api/schedules/{id} (harus login)
+- [x] POST/PUT/DELETE /api/schedules (admin only)
+- [x] GET /api/equipment (harus login)
+- [x] GET/POST /api/reservations (login, mahasiswa: milik sendiri)
+- [x] GET/DELETE /api/reservations/{id} (pemilik / admin)
+- [x] PATCH /api/reservations/{id}/approve, /reject (admin)
+- [x] GET/POST /api/usage-logs (login)
+- [x] PATCH /api/usage-logs/{id}/finish (pemilik / admin)
+- [x] Web routes: /, /login, /register, /dashboard, /logout
 
 **Pengujian Postman**
-- [ ] 44 request lengkap (sukses + skenario gagal)
-- [ ] Assertion status code: 200/201/204 sukses, 401/403/404/409/422 gagal
-- [ ] Collection Runner berjalan berurutan setelah migrate:fresh --seed
-- [ ] Variable base_url = http://127.0.0.1:8000
+- [x] 44 request lengkap (sukses + skenario gagal)
+- [x] Assertion status code: 200/201/204 sukses, 401/403/404/409/422 gagal
+- [x] Collection Runner berjalan berurutan setelah migrate:fresh --seed
+- [x] Variable base_url = http://127.0.0.1:8000
 
 **Dokumentasi**
-- [ ] README.md: cara setup, akun uji, fitur, endpoint, pembagian tugas
-- [ ] docs/LOGBOOK.md: catatan progres per minggu
-- [ ] docs/PENGGUNAAN_AI.md: dokumentasi tools AI yang dipakai
-- [ ] docs/ERD.md: sinkron dengan migration Juanda
+- [x] README.md: cara setup, akun uji, fitur, endpoint, pembagian tugas
+- [x] docs/LOGBOOK.md: catatan progres per minggu
+- [x] docs/PENGGUNAAN_AI.md: dokumentasi tools AI yang dipakai
+- [x] docs/ERD.md: sinkron dengan migration Juanda
 
 ### Cara Commit
 ```bash
