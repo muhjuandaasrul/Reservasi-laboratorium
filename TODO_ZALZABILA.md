@@ -11,19 +11,19 @@
 - `app/Http/Requests/ReservationRequest.php`
 
 ### Checklist UTS
-- [ ] ReservationController: index (admin lihat semua, mahasiswa lihat milik sendiri)
-- [ ] ReservationController: store (ajukan reservasi + attach equipment via pivot)
-- [ ] Aturan bisnis: cek anti-bentrok (slot sudah approved = 409)
-- [ ] Aturan bisnis: cek duplikat reservasi aktif per user per slot
-- [ ] Aturan bisnis: validasi equipment milik lab yang sama + cek stok
-- [ ] ReservationController: show (detail + relasi user, schedule, equipment, usageLog)
-- [ ] ReservationController: destroy (batal = ubah status ke cancelled, hanya saat pending)
-- [ ] ReservationController: approve (admin, otomatis reject pending lain di slot sama)
-- [ ] ReservationController: reject (admin, wajib isi catatan_admin)
-- [ ] UsageLogController: index (list log penggunaan)
-- [ ] UsageLogController: store (catat mulai pakai — hanya untuk reservasi approved)
-- [ ] UsageLogController: finish (selesai pakai — ubah status jadi completed)
-- [ ] ReservationRequest: validasi schedule_id, keperluan, equipment array
+- [x] ReservationController: index (admin lihat semua, mahasiswa lihat milik sendiri)
+- [x] ReservationController: store (ajukan reservasi + attach equipment via pivot)
+- [x] Aturan bisnis: cek anti-bentrok (slot sudah approved = 409)
+- [x] Aturan bisnis: cek duplikat reservasi aktif per user per slot
+- [x] Aturan bisnis: validasi equipment milik lab yang sama + cek stok
+- [x] ReservationController: show (detail + relasi user, schedule, equipment, usageLog)
+- [x] ReservationController: destroy (batal = ubah status ke cancelled, hanya saat pending)
+- [x] ReservationController: approve (admin, otomatis reject pending lain di slot sama)
+- [x] ReservationController: reject (admin, wajib isi catatan_admin)
+- [x] UsageLogController: index (list log penggunaan)
+- [x] UsageLogController: store (catat mulai pakai — hanya untuk reservasi approved)
+- [x] UsageLogController: finish (selesai pakai — ubah status jadi completed)
+- [x] ReservationRequest: validasi schedule_id, keperluan, equipment array
 
 ### Cara Commit
 ```bash
