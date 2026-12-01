@@ -14,21 +14,21 @@
 - `docs/ERD.md` — Dokumentasi ERD
 
 ### Checklist UTS
-- [ ] Migration tabel users (tambah kolom role & nim)
-- [ ] Migration tabel laboratories
-- [ ] Migration tabel equipment
-- [ ] Migration tabel schedules
-- [ ] Migration tabel reservations
-- [ ] Migration tabel usage_logs
-- [ ] Migration tabel pivot reservation_equipment
-- [ ] Model User + relasi (hasMany reservations, usageLogs)
-- [ ] Model Laboratory + relasi (hasMany schedules, equipment)
-- [ ] Model Equipment + relasi (belongsTo laboratory, belongsToMany reservations)
-- [ ] Model Schedule + relasi (belongsTo laboratory, hasMany reservations)
-- [ ] Model Reservation + relasi (belongsTo user/schedule, belongsToMany equipment, hasOne usageLog)
-- [ ] Model UsageLog + relasi (belongsTo reservation/user)
-- [ ] Seeder: akun admin + 2 mahasiswa, 2 lab, 4 equipment, 3 jadwal, 1 reservasi
-- [ ] Update docs/ERD.md dengan diagram relasi
+- [x] Migration tabel users (tambah kolom role & nim)
+- [x] Migration tabel laboratories
+- [x] Migration tabel equipment
+- [x] Migration tabel schedules
+- [x] Migration tabel reservations
+- [x] Migration tabel usage_logs
+- [x] Migration tabel pivot reservation_equipment
+- [x] Model User + relasi (hasMany reservations, usageLogs)
+- [x] Model Laboratory + relasi (hasMany schedules, equipment)
+- [x] Model Equipment + relasi (belongsTo laboratory, belongsToMany reservations)
+- [x] Model Schedule + relasi (belongsTo laboratory, hasMany reservations)
+- [x] Model Reservation + relasi (belongsTo user/schedule, belongsToMany equipment, hasOne usageLog)
+- [x] Model UsageLog + relasi (belongsTo reservation/user)
+- [x] Seeder: akun admin + 2 mahasiswa, 2 lab, 4 equipment, 3 jadwal, 1 reservasi
+- [x] Update docs/ERD.md dengan diagram relasi
 
 ### Cara Commit
 ```bash
