@@ -13,17 +13,17 @@
 - `app/Http/Requests/ScheduleRequest.php`
 
 ### Checklist UTS
-- [ ] LaboratoryController: index (list semua lab)
-- [ ] LaboratoryController: store (tambah lab — admin only)
-- [ ] LaboratoryController: show (detail lab + equipment + schedules)
-- [ ] LaboratoryController: update (edit lab — admin only)
-- [ ] LaboratoryController: destroy (hapus lab — cek relasi jadwal, 409 jika masih ada)
-- [ ] LaboratoryRequest: validasi kode (unique, max 20), nama, lokasi, kapasitas, deskripsi
-- [ ] ScheduleController: index, show (semua user login)
-- [ ] ScheduleController: store, update, destroy (admin only)
-- [ ] ScheduleRequest: validasi laboratory_id, tanggal, jam_mulai, jam_selesai
-- [ ] EquipmentController: index (list equipment)
-- [ ] Response format JSON konsisten: `{ "data": ... }` atau `{ "message": ..., "data": ... }`
+- [x] LaboratoryController: index (list semua lab)
+- [x] LaboratoryController: store (tambah lab — admin only)
+- [x] LaboratoryController: show (detail lab + equipment + schedules)
+- [x] LaboratoryController: update (edit lab — admin only)
+- [x] LaboratoryController: destroy (hapus lab — cek relasi jadwal, 409 jika masih ada)
+- [x] LaboratoryRequest: validasi kode (unique, max 20), nama, lokasi, kapasitas, deskripsi
+- [x] ScheduleController: index, show (semua user login)
+- [x] ScheduleController: store, update, destroy (admin only)
+- [x] ScheduleRequest: validasi laboratory_id, tanggal, jam_mulai, jam_selesai
+- [x] EquipmentController: index (list equipment)
+- [x] Response format JSON konsisten: `{ "data": ... }` atau `{ "message": ..., "data": ... }`
 
 ### Cara Commit
 ```bash
