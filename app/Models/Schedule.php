@@ -24,4 +24,10 @@ class Schedule extends Model
     {
         return $this->hasMany(Reservation::class);
     }
+
+    /** Benturan: mulai baru < selesai lama DAN selesai baru > mulai lama (format jam HH:MM). */
+    public static function bentrok(string $mulaiBaru, string $selesaiBaru, string $mulaiLama, string $selesaiLama): bool
+    {
+        return substr($mulaiBaru, 0, 5) < substr($selesaiLama, 0, 5) && substr($selesaiBaru, 0, 5) > substr($mulaiLama, 0, 5);
+    }
 }
