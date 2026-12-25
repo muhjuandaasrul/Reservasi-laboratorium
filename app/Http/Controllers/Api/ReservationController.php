@@ -23,10 +23,17 @@ class ReservationController extends Controller
         if (! $request->user()->isAdmin()) {
             $query->where('user_id', $request->user()->id);
         }
+        // Rekap dihitung sebelum pencarian/filter, sesuai hak akses.
+        $rekap = (clone $query)->reorder()->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
+
+        if ($request->filled('q')) {
+            $q = $request->q;
+            $query->where(fn ($w) => $w->where('id', $q)->orWhere('keperluan', 'like', "%{$q}%"));
+        }
         if ($request->filled('status')) {
             $query->where('status', $request->status);
         }
-        return response()->json(['data' => $query->get()]);
+        return response()->json(['data' => $query->get(), 'rekap' => $rekap]);
     }
 
     public function store(ReservationRequest $request)
@@ -94,27 +101,21 @@ class ReservationController extends Controller
 
     public function approve(Reservation $reservation)
     {
-        if ($reservation->status !== 'pending') {
-            return response()->json(['message' => 'Hanya reservasi pending yang dapat disetujui.'], 409);
-        }
+        return DB::transaction(function () use ($reservation) {
+            // Kunci baris jadwal agar dua persetujuan bersamaan diproses bergantian.
+            Schedule::whereKey($reservation->schedule_id)->lockForUpdate()->first();
+            $reservation->refresh();
 
-        $taken = Reservation::where('schedule_id', $reservation->schedule_id)
-            ->where('status', 'approved')->exists();
-        if ($taken) {
-            return response()->json(['message' => 'Jadwal sudah disetujui untuk reservasi lain.'], 409);
-        }
-
-        DB::transaction(function () use ($reservation) {
+            $sameSlot = Reservation::where('schedule_id', $reservation->schedule_id);
+            if ($reservation->status !== 'pending' || (clone $sameSlot)->where('status', 'approved')->exists()) {
+                return response()->json(['message' => 'Reservasi tidak dapat disetujui (sudah diproses atau jadwal terisi).'], 409);
+            }
             $reservation->update(['status' => 'approved']);
-
-            // Reservasi pending lain pada slot yang sama otomatis ditolak.
-            Reservation::where('schedule_id', $reservation->schedule_id)
-                ->where('id', '!=', $reservation->id)
-                ->where('status', 'pending')
+            $sameSlot->where('id', '!=', $reservation->id)->where('status', 'pending')
                 ->update(['status' => 'rejected', 'catatan_admin' => 'Jadwal telah disetujui untuk pemohon lain.']);
-        });
 
-        return response()->json(['message' => 'Reservasi disetujui.', 'data' => $reservation->fresh(self::RELATIONS)]);
+            return response()->json(['message' => 'Reservasi disetujui.', 'data' => $reservation->fresh(self::RELATIONS)]);
+        });
     }
 
     public function reject(Request $request, Reservation $reservation)

@@ -5,28 +5,22 @@ use App\Http\Controllers\Api\LaboratoryController;
 use App\Http\Controllers\Api\ReservationController;
 use App\Http\Controllers\Api\ScheduleController;
 use App\Http\Controllers\Api\UsageLogController;
-use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Api\TokenController;
 use Illuminate\Support\Facades\Route;
 
-/* ------------------------- WEB (session + CSRF) ------------------------- */
-Route::get('/', fn () => redirect()->route('login'));
-Route::view('/login', 'auth.login')->name('login')->middleware('guest');
-Route::view('/register', 'auth.register')->name('register')->middleware('guest');
-Route::post('/login', [AuthController::class, 'login'])->middleware(['guest', 'throttle:10,1']);
-Route::post('/register', [AuthController::class, 'register'])->middleware('guest');
-Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
-Route::view('/dashboard', 'dashboard')->middleware('auth')->name('dashboard');
+/* Antarmuka (memanggil REST API dengan Bearer token) */
+Route::view('/', 'app');
 
-/* ------------------- REST API (session auth, JSON, RBAC) ------------------ */
+/* ------------------- REST API (Bearer token, JSON, RBAC) ------------------ */
 Route::prefix('api')->middleware('json')->group(function () {
     // Publik
-    Route::post('register', [AuthController::class, 'register']);
-    Route::post('login', [AuthController::class, 'login'])->middleware('throttle:10,1');
+    Route::post('register', [TokenController::class, 'register']);
+    Route::post('login', [TokenController::class, 'login'])->middleware('throttle:10,1');
 
     // Harus login (admin & mahasiswa)
-    Route::middleware('auth')->group(function () {
-        Route::post('logout', [AuthController::class, 'logout']);
-        Route::get('me', [AuthController::class, 'me']);
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::post('logout', [TokenController::class, 'logout']);
+        Route::get('me', [TokenController::class, 'me']);
 
         Route::apiResource('laboratories', LaboratoryController::class)->only(['index', 'show']);
         Route::apiResource('schedules', ScheduleController::class)->only(['index', 'show']);
@@ -44,6 +38,7 @@ Route::prefix('api')->middleware('json')->group(function () {
         // Khusus admin
         Route::middleware('role:admin')->group(function () {
             Route::apiResource('laboratories', LaboratoryController::class)->only(['store', 'update', 'destroy']);
+            Route::apiResource('equipment', EquipmentController::class)->only(['store', 'update', 'destroy']);
             Route::apiResource('schedules', ScheduleController::class)->only(['store', 'update', 'destroy']);
             Route::patch('reservations/{reservation}/approve', [ReservationController::class, 'approve']);
             Route::patch('reservations/{reservation}/reject', [ReservationController::class, 'reject']);
