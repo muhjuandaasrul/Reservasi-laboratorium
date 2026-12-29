@@ -58,6 +58,14 @@
                   "pm.test(\"Respons JSON\", function () { pm.response.to.be.json; });"
                 ]
               }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) pm.collectionVariables.set('token', pm.response.json().token);"
+                ]
+              }
             }
           ],
           "request": {
@@ -98,6 +106,14 @@
                 "exec": [
                   "pm.test(\"Status 422\", function () { pm.response.to.have.status(422); });",
                   "pm.test(\"Respons JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) pm.collectionVariables.set('token', pm.response.json().token);"
                 ]
               }
             }
@@ -280,6 +296,14 @@
                 "exec": [
                   "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
                   "pm.test(\"Respons JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) pm.collectionVariables.set('token', pm.response.json().token);"
                 ]
               }
             }
@@ -1023,6 +1047,14 @@
                   "pm.test(\"Respons JSON\", function () { pm.response.to.be.json; });"
                 ]
               }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) pm.collectionVariables.unset('token');"
+                ]
+              }
             }
           ],
           "request": {
@@ -1064,6 +1096,14 @@
                 "exec": [
                   "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
                   "pm.test(\"Respons JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) pm.collectionVariables.set('token', pm.response.json().token);"
                 ]
               }
             }
@@ -1520,6 +1560,14 @@
                   "pm.test(\"Respons JSON\", function () { pm.response.to.be.json; });"
                 ]
               }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) pm.collectionVariables.unset('token');"
+                ]
+              }
             }
           ],
           "request": {
@@ -1561,6 +1609,14 @@
                 "exec": [
                   "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
                   "pm.test(\"Respons JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) pm.collectionVariables.set('token', pm.response.json().token);"
                 ]
               }
             }
@@ -1808,6 +1864,14 @@
                   "pm.test(\"Respons JSON\", function () { pm.response.to.be.json; });"
                 ]
               }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) pm.collectionVariables.unset('token');"
+                ]
+              }
             }
           ],
           "request": {
@@ -1866,5 +1930,15 @@
       "key": "rand",
       "value": ""
     }
-  ]
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  }
 }

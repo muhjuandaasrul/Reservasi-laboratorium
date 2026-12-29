@@ -56,8 +56,7 @@ class ScheduleController extends Controller
         return Schedule::where('laboratory_id', $data['laboratory_id'])
             ->where('tanggal', $data['tanggal'])
             ->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))
-            ->where('jam_mulai', '<', $data['jam_selesai'])
-            ->where('jam_selesai', '>', $data['jam_mulai'])
-            ->exists();
+            ->get()
+            ->contains(fn ($s) => Schedule::bentrok($data['jam_mulai'], $data['jam_selesai'], $s->jam_mulai, $s->jam_selesai));
     }
 }

@@ -1,0 +1,20 @@
+<?php
+return [
+    'required' => ':attribute wajib diisi.',
+    'string' => ':attribute harus berupa teks.',
+    'integer' => ':attribute harus berupa bilangan bulat.',
+    'array' => ':attribute harus berupa daftar.',
+    'email' => ':attribute harus berupa alamat email yang valid.',
+    'exists' => ':attribute yang dipilih tidak ditemukan.',
+    'unique' => ':attribute sudah digunakan.',
+    'distinct' => ':attribute tidak boleh ganda.',
+    'confirmed' => 'Konfirmasi :attribute tidak sama.',
+    'date' => ':attribute bukan tanggal yang valid.',
+    'date_format' => 'Format :attribute tidak sesuai.',
+    'after' => ':attribute harus lebih akhir dari :date.',
+    'after_or_equal' => ':attribute tidak boleh sebelum hari ini.',
+    'min' => ['numeric' => ':attribute minimal :min.', 'string' => ':attribute minimal :min karakter.'],
+    'max' => ['numeric' => ':attribute maksimal :max.', 'string' => ':attribute maksimal :max karakter.'],
+    'password' => ['letters' => ':attribute harus memuat huruf.', 'numbers' => ':attribute harus memuat angka.'],
+    'attributes' => ['jam_mulai' => 'jam mulai', 'jam_selesai' => 'jam selesai', 'schedule_id' => 'jadwal', 'laboratory_id' => 'laboratorium', 'catatan_admin' => 'alasan', 'password' => 'kata sandi', 'nama' => 'nama'],
+];
