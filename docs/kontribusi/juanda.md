@@ -4,5 +4,5 @@ Catatan Kontribusi UAS - SIRELAB
 - NIM: IK2511015
 - GitHub: muhjuandaasrul
 - Branch: uas
-- Yang saya kerjakan: Memasang kode UAS, menyiapkan database, menjalankan pengujian, dan deploy ke InfinityFree (dengan bantuan AI).
+- Yang saya kerjakan: Memasang kode UAS, menyiapkan database, menjalankan pengujian, dan deploy ke InfinityFree 
 - Hasilnya: 14 tes lulus dan aplikasi berhasil online.
